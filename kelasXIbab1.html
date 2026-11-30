@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kelas XI Bab 1: System Development Life Cycle (SDLC) — Informatika SMA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    @keyframes dashFlow {
+      0% { stroke-dashoffset: 24; }
+      100% { stroke-dashoffset: 0; }
+    }
+    .animate-dash {
+      stroke-dasharray: 6 6;
+      animation: dashFlow 0.9s linear infinite;
+    }
+    .phase-btn.active {
+      background-color: #4f46e5;
+      color: #ffffff;
+      border-color: #4f46e5;
+      box-shadow: 0 8px 20px -6px rgba(79, 70, 229, 0.45);
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navbar -->
+  <header class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-40 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-700 hover:text-indigo-600 transition">
+        <span class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center">←</span>
+        <span>Kembali ke Daftar Bab</span>
+      </a>
+      <div class="flex items-center gap-2">
+        <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-extrabold">KELAS XI • BAB 1</span>
+        <button onclick="window.print()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 transition">
+          Cetak Materi
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Header -->
+  <section class="bg-gradient-to-br from-indigo-950 via-indigo-900 to-slate-900 text-white py-12 px-4">
+    <div class="max-w-5xl mx-auto">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-indigo-200 text-xs font-bold mb-4 border border-white/10">
+        INFORMATIKA FASE F • REKAYASA PERANGKAT LUNAK
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3">
+        System Development Life Cycle (SDLC)
+      </h1>
+      <p class="text-indigo-100 text-sm sm:text-base max-w-3xl leading-relaxed">
+        Mempelajari siklus hidup pengembangan perangkat lunak secara sistematis mulai dari perencanaan hingga pemeliharaan, dilengkapi simulasi interaktif, analogi sehari-hari, studi kasus sekolah, perbandingan model, dan kuis evaluasi.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-10 space-y-12">
+
+    <!-- BAGIAN 1: KONSEP DASAR & SIMULASI 7 TAHAP SDLC -->
+    <section class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Bagian 1 • Siklus Hidup Sistem</p>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">7 Tahapan SDLC & Simulasi Alur Interaktif</h2>
+        </div>
+        <div class="flex items-center gap-2 no-print">
+          <button onclick="toggleAutoPlay()" id="btn-autoplay" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700 transition shadow-sm">
+            ▶ Putar Simulasi Alur
+          </button>
+          <button onclick="resetPhaseSim()" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200 transition">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <p class="text-sm text-slate-600 leading-relaxed mb-6">
+        <strong>System Development Life Cycle (SDLC)</strong> adalah kerangka kerja terstruktur yang digunakan tim pengembang perangkat lunak untuk merancang, membangun, menguji, meluncurkan, dan memelihara sistem informasi agar berkualitas, tepat waktu, dan sesuai kebutuhan pengguna.
+      </p>
+
+      <!-- Diagram SVG Siklus 7 Tahapan -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-slate-50 rounded-2xl border border-slate-200 p-5 mb-6">
+        <div class="lg:col-span-5 flex flex-col items-center justify-center">
+          <svg viewBox="0 0 320 320" class="w-64 h-64 sm:w-72 sm:h-72">
+            <circle cx="160" cy="160" r="105" fill="none" stroke="#cbd5e1" stroke-width="3" />
+            <circle cx="160" cy="160" r="105" fill="none" stroke="#4f46e5" stroke-width="3.5" class="animate-dash" />
+            <circle cx="160" cy="160" r="54" fill="#eef2ff" stroke="#c7d2fe" stroke-width="2" />
+            <text x="160" y="154" text-anchor="middle" fill="#312e81" font-size="13" font-weight="800">SDLC</text>
+            <text id="svg-center-step" x="160" y="173" text-anchor="middle" fill="#4f46e5" font-size="11" font-weight="700">Tahap 1 / 7</text>
+            <g id="svg-nodes"></g>
+          </svg>
+          <p class="text-[11px] text-slate-500 mt-1 text-center">Klik nomor tahap pada diagram atau tombol di samping untuk melihat detail.</p>
+        </div>
+
+        <div class="lg:col-span-7 space-y-4">
+          <!-- Tombol Pilih 7 Tahap -->
+          <div class="flex flex-wrap gap-1.5 no-print" id="phase-buttons"></div>
+
+          <!-- Kartu Detail Tahap Terpilih -->
+          <div id="phase-detail-card" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span id="detail-badge" class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-700 text-xs font-extrabold">TAHAP 1</span>
+              <span id="detail-role" class="text-xs font-semibold text-slate-500">Peran Utama: Project Manager & Analis</span>
+            </div>
+            <h3 id="detail-title" class="text-lg font-extrabold text-slate-900">1. Planning (Perencanaan)</h3>
+            <p id="detail-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                <p class="text-[11px] font-extrabold text-slate-800 mb-1">Aktivitas & Keluaran (Deliverable)</p>
+                <p id="detail-output" class="text-xs text-slate-600 leading-relaxed"></p>
+              </div>
+              <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200/80">
+                <p class="text-[11px] font-extrabold text-amber-900 mb-1">Analogi Kegiatan Sehari-hari</p>
+                <p id="detail-analogy" class="text-xs text-amber-900/90 leading-relaxed"></p>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-100">
+              <p class="text-[11px] font-extrabold text-indigo-900 mb-1">Studi Kasus Sekolah: Aplikasi Kantin & Presensi Siswa</p>
+              <p id="detail-case" class="text-xs text-indigo-900/90 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 2: RINCIAN LENGKAP 7 TAHAP UNTUK CATATAN SISWA -->
+    <section class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+      <div class="mb-6">
+        <p class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Bagian 2 • Catatan Terstruktur</p>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Ringkasan Teknis 7 Tahap SDLC</h2>
+        <p class="text-sm text-slate-600 mt-1">Gunakan tabel berikut sebagai rujukan catatan lengkap di buku tulis atau portofolio proyek kelompok.</p>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-slate-200">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-slate-100 text-slate-800 font-bold">
+              <th class="p-3.5 border-b border-slate-200 w-12">No</th>
+              <th class="p-3.5 border-b border-slate-200">Tahapan</th>
+              <th class="p-3.5 border-b border-slate-200">Fokus Utama</th>
+              <th class="p-3.5 border-b border-slate-200">Contoh Dokumen / Hasil</th>
+            </tr>
+          </thead>
+          <tbody id="sdlc-table-body" class="divide-y divide-slate-200 text-slate-600"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- BAGIAN 3: PERBANDINGAN MODEL WATERFALL VS AGILE -->
+    <section class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+      <div class="mb-6">
+        <p class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Bagian 3 • Metodologi Pengembangan</p>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Perbandingan Model Waterfall vs. Agile</h2>
+        <p class="text-sm text-slate-600 mt-1">Tidak semua proyek cocok memakai alur yang sama. Pilih model sesuai tingkat kepastian kebutuhan dan kecepatan perubahan.</p>
+      </div>
+
+      <!-- Diagram SVG Waterfall vs Agile -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-extrabold text-slate-900 text-base">Model Waterfall (Linear Berurutan)</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[11px] font-bold">Sekuensial</span>
+          </div>
+          <svg viewBox="0 0 280 150" class="w-full h-36 bg-white rounded-xl border border-slate-200 p-2 mb-3">
+            <rect x="18" y="14" width="62" height="22" rx="5" fill="#4f46e5"/>
+            <text x="49" y="28" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold">1. Analisis</text>
+            <path d="M80 25 H98 V52 H112" fill="none" stroke="#64748b" stroke-width="2"/>
+
+            <rect x="82" y="42" width="62" height="22" rx="5" fill="#4338ca"/>
+            <text x="113" y="56" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold">2. Desain</text>
+            <path d="M144 53 H162 V80 H176" fill="none" stroke="#64748b" stroke-width="2"/>
+
+            <rect x="146" y="70" width="62" height="22" rx="5" fill="#3730a3"/>
+            <text x="177" y="84" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold">3. Coding</text>
+            <path d="M208 81 H224 V108 H234" fill="none" stroke="#64748b" stroke-width="2"/>
+
+            <rect x="206" y="98" width="62" height="22" rx="5" fill="#1e1b4b"/>
+            <text x="237" y="112" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold">4. Uji & Rilis</text>
+          </svg>
+          <ul class="space-y-1.5 text-xs text-slate-600 list-disc pl-4">
+            <li>Satu tahap harus tuntas sebelum melangkah ke tahap berikutnya.</li>
+            <li>Cocok jika kebutuhan sistem sudah jelas dan jarang berubah.</li>
+            <li>Kurang fleksibel jika ada perubahan mendadak di tengah jalan.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl border border-indigo-200 bg-indigo-50/40 p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-extrabold text-slate-900 text-base">Model Agile (Iteratif & Bertahap)</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[11px] font-bold">Siklus Pendek</span>
+          </div>
+          <svg viewBox="0 0 280 150" class="w-full h-36 bg-white rounded-xl border border-indigo-100 p-2 mb-3">
+            <g transform="translate(65, 75)">
+              <circle r="36" fill="none" stroke="#c7d2fe" stroke-width="4"/>
+              <circle r="36" fill="none" stroke="#4f46e5" stroke-width="4" class="animate-dash"/>
+              <text y="-3" text-anchor="middle" fill="#312e81" font-size="8" font-weight="bold">Sprint 1</text>
+              <text y="9" text-anchor="middle" fill="#4f46e5" font-size="7">Rilis Fitur A</text>
+            </g>
+            <path d="M108 75 H132" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#arrow)"/>
+            <g transform="translate(175, 75)">
+              <circle r="36" fill="none" stroke="#a7f3d0" stroke-width="4"/>
+              <circle r="36" fill="none" stroke="#059669" stroke-width="4" class="animate-dash"/>
+              <text y="-3" text-anchor="middle" fill="#064e3b" font-size="8" font-weight="bold">Sprint 2</text>
+              <text y="9" text-anchor="middle" fill="#059669" font-size="7">Rilis Fitur B</text>
+            </g>
+            <text x="140" y="135" text-anchor="middle" fill="#64748b" font-size="8">Evaluasi & umpan balik pengguna di tiap siklus pendek</text>
+          </svg>
+          <ul class="space-y-1.5 text-xs text-slate-600 list-disc pl-4">
+            <li>Pekerjaan dipecah menjadi siklus pendek (<em>sprint</em> 1–4 minggu) yang menghasilkan fitur siap pakai.</li>
+            <li>Responsif terhadap perubahan kebutuhan dan masukan pengguna.</li>
+            <li>Membutuhkan komunikasi dan kolaborasi tim yang intensif.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Simulator Pemilihan Model -->
+      <div class="rounded-2xl bg-slate-900 text-white p-5 no-print">
+        <p class="text-xs font-extrabold uppercase tracking-wider text-indigo-300 mb-2">Latihan Penentuan Model</p>
+        <p class="text-xs sm:text-sm text-slate-300 mb-4">Pilih skenario proyek berikut untuk melihat rekomendasi model yang paling sesuai:</p>
+        <div class="flex flex-wrap gap-2 mb-4">
+          <button onclick="pickModelScenario('exam')" id="btn-sc-exam" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white">
+            Aplikasi Ujian Berbasis Aturan Tetap
+          </button>
+          <button onclick="pickModelScenario('portal')" id="btn-sc-portal" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">
+            Portal Siswa dengan Fitur Berkembang
+          </button>
+        </div>
+        <p id="model-scenario-result" class="text-xs sm:text-sm font-mono-code text-emerald-300 bg-slate-950 p-3.5 rounded-xl border border-slate-800"></p>
+      </div>
+    </section>
+
+    <!-- BAGIAN 4: RINGKASAN CATATAN SISWA -->
+    <section class="bg-amber-50/80 rounded-3xl border border-amber-200 p-6 sm:p-8">
+      <h2 class="text-lg sm:text-xl font-extrabold text-amber-950 mb-4 flex items-center gap-2">
+        <span>📝</span> Ringkasan Poin Penting untuk Buku Catatan
+      </h2>
+      <ul class="space-y-2.5 text-xs sm:text-sm text-amber-950/90 list-disc pl-5 leading-relaxed">
+        <li><strong>SDLC</strong> membantu pengembangan perangkat lunak berjalan terukur, terdokumentasi, dan terhindar dari kesalahan sejak awal.</li>
+        <li><strong>7 tahap utama</strong> mencakup: <em>Planning</em>, <em>Analysis</em>, <em>Design</em>, <em>Implementation (Coding)</em>, <em>Testing</em>, <em>Deployment</em>, dan <em>Maintenance</em>.</li>
+        <li><strong>Testing</strong> bertujuan menemukan dan memperbaiki <em>bug</em> sebelum sistem dipakai pengguna luas, sedangkan <strong>Maintenance</strong> menjaga sistem tetap berjalan, aman, dan relevan setelah rilis.</li>
+        <li><strong>Waterfall</strong> cocok untuk kebutuhan yang stabil dan terdefinisi jelas, sedangkan <strong>Agile</strong> unggul saat kebutuhan dinamis dan fitur dirilis bertahap.</li>
+      </ul>
+    </section>
+
+    <!-- BAGIAN 5: KUIS EVALUASI MANDIRI (20 SOAL, OPSI SEIMBANG) -->
+    <section class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm no-print">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+        <h2 class="text-xl font-extrabold text-slate-900">Kuis Pemahaman SDLC (20 Soal)</h2>
+        <span class="text-xs font-bold px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 w-fit">Kelas XI • Bab 1</span>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-500 mb-6">Jawab 20 pertanyaan berikut untuk menguji pemahamanmu tentang tahapan SDLC dan model pengembangan perangkat lunak:</p>
+
+      <div id="quiz-container" class="space-y-5"></div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-slate-200">
+        <div class="flex items-center gap-3">
+          <button onclick="checkQuiz()" class="px-6 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-bold hover:bg-indigo-700 transition shadow-sm">
+            Periksa Jawaban
+          </button>
+          <button onclick="resetQuiz()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-bold hover:bg-slate-200 transition">
+            Ulangi Kuis
+          </button>
+        </div>
+        <div id="quiz-result" class="text-sm font-extrabold text-slate-800"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-6 px-4 text-center text-xs text-slate-500">
+    Modul Informatika Kelas XI • Bab 1 System Development Life Cycle (SDLC)
+  </footer>
+
+  <script>
+    const sdlcPhases = [
+      {
+        num: 1,
+        name: "Planning",
+        title: "1. Planning (Perencanaan)",
+        role: "Peran Utama: Project Manager & Stakeholder",
+        desc: "Menentukan tujuan pembuatan sistem, ruang lingkup proyek, estimasi waktu, anggaran, serta pembagian tugas tim sebelum pekerjaan teknis dimulai.",
+        output: "Proposal proyek, jadwal kerja (timeline), rincian sumber daya, dan analisis kelayakan awal.",
+        analogy: "Menyusun rencana anggaran, jadwal, dan daftar kebutuhan sebelum mengadakan acara pentas seni sekolah.",
+        caseStudy: "Menentukan jadwal pembuatan aplikasi kantin digital (4 minggu), pembagian peran tim, dan target fitur utama."
+      },
+      {
+        num: 2,
+        name: "Analysis",
+        title: "2. Analysis (Analisis Kebutuhan)",
+        role: "Peran Utama: System Analyst",
+        desc: "Menggali masalah yang sedang terjadi pada sistem lama serta merinci kebutuhan fungsional dan non-fungsional dari calon pengguna.",
+        output: "Dokumen Spesifikasi Kebutuhan (SRS), alur proses bisnis, dan daftar fitur prioritas.",
+        analogy: "Mewawancarai siswa dan panitia untuk mengetahui kendala antrean serta jumlah porsi makanan yang dibutuhkan.",
+        caseStudy: "Mencatat kebutuhan kasir kantin (input pesanan cepat) dan siswa (cek saldo serta status pesanan)."
+      },
+      {
+        num: 3,
+        name: "Design",
+        title: "3. Design (Perancangan Sistem)",
+        role: "Peran Utama: UI/UX Designer & System Architect",
+        desc: "Menerjemahkan kebutuhan menjadi cetak biru teknis meliputi antarmuka pengguna (UI), alur navigasi, arsitektur sistem, dan struktur basis data.",
+        output: "Wireframe/mockup antarmuka, skema tabel database, dan diagram alur sistem.",
+        analogy: "Menggambar denah ruangan, tata letak meja, dan alur sirkulasi sebelum tukang mulai membangun.",
+        caseStudy: "Merancang tampilan layar pemesanan, desain struk digital, serta tabel pengguna, menu, dan transaksi."
+      },
+      {
+        num: 4,
+        name: "Implementation",
+        title: "4. Implementation / Coding (Implementasi)",
+        role: "Peran Utama: Programmer / Software Developer",
+        desc: "Menulis kode program, membangun antarmuka, menghubungkan ke basis data, dan menyusun modul-modul sesuai rancangan yang telah dibuat.",
+        output: "Kode sumber (source code), basis data aktif, dan prototipe aplikasi yang dapat dijalankan.",
+        analogy: "Melaksanakan pembangunan fisik sesuai denah dan bahan material yang telah disiapkan.",
+        caseStudy: "Menulis kode halaman katalog menu, logika keranjang belanja, dan penyimpanan data transaksi ke database."
+      },
+      {
+        num: 5,
+        name: "Testing",
+        title: "5. Testing (Pengujian Sistem)",
+        role: "Peran Utama: QA Engineer & Tester",
+        desc: "Menguji seluruh fungsi, skenario input valid maupun tidak valid, serta performa aplikasi untuk menemukan dan memperbaiki bug sebelum dirilis.",
+        output: "Laporan hasil pengujian (test case), daftar bug yang diperbaiki, dan aplikasi siap rilis.",
+        analogy: "Melakukan gladi bersih dan mengecek perlengkapan acara agar tidak ada kendala saat hari pelaksanaan.",
+        caseStudy: "Menguji input saldo minus, pesanan kosong, dan transaksi bersamaan oleh beberapa siswa."
+      },
+      {
+        num: 6,
+        name: "Deployment",
+        title: "6. Deployment (Penerapan / Rilis)",
+        role: "Peran Utama: DevOps & Tim Implementasi",
+        desc: "Memasang dan meluncurkan aplikasi ke lingkungan produksi agar dapat diakses pengguna sebenarnya, disertai pelatihan dan dokumentasi penggunaan.",
+        output: "Aplikasi aktif di server/domain produksi, panduan pengguna, dan sesi sosialisasi.",
+        analogy: "Membuka pintu acara secara resmi dan mengarahkan peserta masuk sesuai alur yang sudah disiapkan.",
+        caseStudy: "Mengunggah aplikasi kantin ke server sekolah dan melatih petugas kantin cara memproses pesanan."
+      },
+      {
+        num: 7,
+        name: "Maintenance",
+        title: "7. Maintenance (Pemeliharaan)",
+        role: "Peran Utama: Support Engineer & Developer",
+        desc: "Memantau kinerja sistem setelah digunakan, memperbaiki kendala yang baru muncul di lapangan, memperbarui keamanan, dan menambah fitur lanjutan.",
+        output: "Patch perbaikan bug, pembaruan versi (update), dan pencadangan (backup) data berkala.",
+        analogy: "Melakukan evaluasi pasca-acara, merapikan peralatan, dan mencatat perbaikan untuk kegiatan berikutnya.",
+        caseStudy: "Menambah fitur rekap laporan mingguan, mempercepat waktu muat halaman, dan rutin mencadangkan data."
+      }
+    ];
+
+    let activePhaseIndex = 0;
+    let autoPlayTimer = null;
+
+    function renderPhaseUI(index) {
+      activePhaseIndex = index;
+      const p = sdlcPhases[index];
+
+      // Update tombol
+      const btnContainer = document.getElementById('phase-buttons');
+      btnContainer.innerHTML = sdlcPhases.map((item, idx) => `
+        <button onclick="selectPhase(${idx})" class="phase-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
+          idx === index
+            ? 'active'
+            : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
+        }">
+          ${item.num}. ${item.name}
+        </button>
+      `).join('');
+
+      // Update detail card
+      document.getElementById('detail-badge').textContent = `TAHAP ${p.num} DARI 7`;
+      document.getElementById('detail-role').textContent = p.role;
+      document.getElementById('detail-title').textContent = p.title;
+      document.getElementById('detail-desc').textContent = p.desc;
+      document.getElementById('detail-output').textContent = p.output;
+      document.getElementById('detail-analogy').textContent = p.analogy;
+      document.getElementById('detail-case').textContent = p.caseStudy;
+      document.getElementById('svg-center-step').textContent = `Tahap ${p.num} / 7`;
+
+      // Render SVG nodes around circle (r = 105, center = 160,160)
+      const nodesGroup = document.getElementById('svg-nodes');
+      nodesGroup.innerHTML = sdlcPhases.map((item, idx) => {
+        const angle = (-90 + idx * (360 / 7)) * (Math.PI / 180);
+        const cx = 160 + 105 * Math.cos(angle);
+        const cy = 160 + 105 * Math.sin(angle);
+        const isCurrent = idx === index;
+        return `
+          <g onclick="selectPhase(${idx})" style="cursor:pointer">
+            <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${isCurrent ? 18 : 15}"
+              fill="${isCurrent ? '#4f46e5' : '#ffffff'}"
+              stroke="${isCurrent ? '#312e81' : '#6366f1'}"
+              stroke-width="2.5" />
+            <text x="${cx.toFixed(1)}" y="${(cy + 4).toFixed(1)}" text-anchor="middle"
+              fill="${isCurrent ? '#ffffff' : '#1e293b'}"
+              font-size="11" font-weight="800">${item.num}</text>
+          </g>
+        `;
+      }).join('');
+    }
+
+    function selectPhase(idx) {
+      stopAutoPlay();
+      renderPhaseUI(idx);
+    }
+
+    function toggleAutoPlay() {
+      const btn = document.getElementById('btn-autoplay');
+      if (autoPlayTimer) {
+        stopAutoPlay();
+      } else {
+        btn.textContent = '⏸ Jeda Simulasi';
+        autoPlayTimer = setInterval(() => {
+          const next = (activePhaseIndex + 1) % sdlcPhases.length;
+          renderPhaseUI(next);
+        }, 1800);
+      }
+    }
+
+    function stopAutoPlay() {
+      if (autoPlayTimer) {
+        clearInterval(autoPlayTimer);
+        autoPlayTimer = null;
+      }
+      document.getElementById('btn-autoplay').textContent = '▶ Putar Simulasi Alur';
+    }
+
+    function resetPhaseSim() {
+      stopAutoPlay();
+      renderPhaseUI(0);
+    }
+
+    function renderSdlcTable() {
+      const tbody = document.getElementById('sdlc-table-body');
+      tbody.innerHTML = sdlcPhases.map(p => `
+        <tr>
+          <td class="p-3.5 font-extrabold text-indigo-600">${p.num}</td>
+          <td class="p-3.5 font-bold text-slate-900">${p.name}</td>
+          <td class="p-3.5">${p.desc}</td>
+          <td class="p-3.5 font-medium text-slate-700">${p.output}</td>
+        </tr>
+      `).join('');
+    }
+
+    function pickModelScenario(key) {
+      const btnExam = document.getElementById('btn-sc-exam');
+      const btnPortal = document.getElementById('btn-sc-portal');
+      const out = document.getElementById('model-scenario-result');
+
+      if (key === 'exam') {
+        btnExam.className = "px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white";
+        btnPortal.className = "px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700";
+        out.textContent = "> Rekomendasi: WATERFALL — Aturan penilaian dan alur ujian sudah jelas sejak awal sehingga tahapan berurutan dapat dijalankan terstruktur.";
+      } else {
+        btnPortal.className = "px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white";
+        btnExam.className = "px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700";
+        out.textContent = "> Rekomendasi: AGILE — Fitur portal dapat dirilis bertahap per sprint dan disesuaikan dengan masukan siswa serta guru.";
+      }
+    }
+
+    // --- KUIS 20 SOAL (PANJANG OPSI SEIMBANG) ---
+    const quizData = [
+      {
+        q: "1. Kepanjangan dari SDLC dalam pengembangan perangkat lunak adalah...",
+        options: [
+          "System Development Life Cycle",
+          "Software Data Logic Center",
+          "System Design Link Control",
+          "Service Deployment Loop Code"
+        ],
+        answer: 0,
+        explanation: "SDLC adalah singkatan dari System Development Life Cycle (Siklus Hidup Pengembangan Sistem)."
+      },
+      {
+        q: "2. Tahap SDLC yang berfokus menyusun jadwal, anggaran, dan ruang lingkup proyek adalah...",
+        options: [
+          "Planning",
+          "Testing",
+          "Deployment",
+          "Maintenance"
+        ],
+        answer: 0,
+        explanation: "Planning menetapkan tujuan, ruang lingkup, estimasi waktu, dan sumber daya proyek."
+      },
+      {
+        q: "3. Kegiatan menggali masalah pengguna dan merinci kebutuhan sistem dilakukan pada tahap...",
+        options: [
+          "Maintenance",
+          "Analysis",
+          "Coding",
+          "Release"
+        ],
+        answer: 1,
+        explanation: "Analysis mengidentifikasi masalah serta kebutuhan pengguna sebelum sistem dirancang."
+      },
+      {
+        q: "4. Pembuatan mockup antarmuka dan struktur tabel basis data termasuk pada tahap...",
+        options: [
+          "Design",
+          "Testing",
+          "Deployment",
+          "Planning"
+        ],
+        answer: 0,
+        explanation: "Design menyusun rancangan teknis seperti UI/UX, alur sistem, dan skema basis data."
+      },
+      {
+        q: "5. Penulisan kode program dan pembangunan fitur aplikasi sesuai rancangan terjadi pada tahap...",
+        options: [
+          "Analysis",
+          "Implementation",
+          "Planning",
+          "Maintenance"
+        ],
+        answer: 1,
+        explanation: "Implementation (coding) mewujudkan rancangan menjadi kode program dan aplikasi yang berjalan."
+      },
+      {
+        q: "6. Tujuan utama pelaksanaan tahap Testing sebelum aplikasi digunakan luas adalah...",
+        options: [
+          "Menghapus dokumentasi",
+          "Menemukan dan memperbaiki bug",
+          "Menghentikan pembaruan",
+          "Menambah ukuran file"
+        ],
+        answer: 1,
+        explanation: "Testing memastikan fungsi berjalan sesuai harapan serta mendeteksi bug sejak dini."
+      },
+      {
+        q: "7. Proses meluncurkan aplikasi ke lingkungan produksi agar dapat dipakai pengguna disebut...",
+        options: [
+          "Deployment",
+          "Analysis",
+          "Brainstorming",
+          "Wireframing"
+        ],
+        answer: 0,
+        explanation: "Deployment menempatkan aplikasi agar siap digunakan di lingkungan produksi."
+      },
+      {
+        q: "8. Perbaikan bug lanjutan dan pembaruan fitur setelah aplikasi rilis termasuk tahap...",
+        options: [
+          "Planning",
+          "Maintenance",
+          "Analysis",
+          "Design"
+        ],
+        answer: 1,
+        explanation: "Maintenance menjaga sistem tetap stabil, aman, dan diperbarui setelah dirilis."
+      },
+      {
+        q: "9. Ciri utama model pengembangan Waterfall adalah...",
+        options: [
+          "Berjalan linier berurutan",
+          "Tanpa tahap perancangan",
+          "Selalu rilis harian",
+          "Tanpa pengujian sistem"
+        ],
+        answer: 0,
+        explanation: "Waterfall bergerak secara berurutan dari satu tahap ke tahap berikutnya."
+      },
+      {
+        q: "10. Keunggulan utama model Agile dibanding Waterfall saat kebutuhan berubah adalah...",
+        options: [
+          "Lebih adaptif per iterasi",
+          "Tidak butuh komunikasi",
+          "Menghapus tahap uji",
+          "Mengabaikan pengguna"
+        ],
+        answer: 0,
+        explanation: "Agile bekerja dalam siklus pendek sehingga mudah menyesuaikan perubahan dan umpan balik."
+      },
+      {
+        q: "11. Dokumen yang merangkum kebutuhan fungsional dan non-fungsional sistem dihasilkan saat...",
+        options: [
+          "Analysis",
+          "Deployment",
+          "Maintenance",
+          "Installation"
+        ],
+        answer: 0,
+        explanation: "Spesifikasi kebutuhan dirumuskan pada tahap analisis kebutuhan."
+      },
+      {
+        q: "12. Siklus kerja pendek berdurasi tertentu dalam Agile untuk menghasilkan fitur siap pakai disebut...",
+        options: [
+          "Sprint",
+          "Patch",
+          "Backup",
+          "Syntax"
+        ],
+        answer: 0,
+        explanation: "Dalam Agile (seperti Scrum), pekerjaan dibagi ke dalam iterasi pendek yang disebut sprint."
+      },
+      {
+        q: "13. Menguji input tidak valid seperti kolom kosong atau angka negatif termasuk bagian dari...",
+        options: [
+          "Testing",
+          "Planning",
+          "Deployment",
+          "Archiving"
+        ],
+        answer: 0,
+        explanation: "Pengujian skenario batas dan input tidak valid dilakukan pada tahap testing."
+      },
+      {
+        q: "14. Peran yang bertugas merancang tata letak layar dan alur interaksi pengguna adalah...",
+        options: [
+          "UI/UX Designer",
+          "Database Admin",
+          "Network Cable",
+          "Hardware Tech"
+        ],
+        answer: 0,
+        explanation: "UI/UX Designer merancang antarmuka dan pengalaman interaksi pengguna."
+      },
+      {
+        q: "15. Pencadangan data (backup) berkala dan pemantauan server setelah sistem berjalan termasuk...",
+        options: [
+          "Maintenance",
+          "Planning",
+          "Analysis",
+          "Wireframe"
+        ],
+        answer: 0,
+        explanation: "Pemeliharaan mencakup backup data, pemantauan performa, dan perbaikan berkelanjutan."
+      },
+      {
+        q: "16. Mengapa perencanaan (planning) penting sebelum mulai menulis kode program?",
+        options: [
+          "Arah dan jadwal lebih jelas",
+          "Kode tidak perlu diuji",
+          "Desain bisa diabaikan",
+          "Bug tidak mungkin ada"
+        ],
+        answer: 0,
+        explanation: "Perencanaan membantu menetapkan tujuan, jadwal, dan pembagian kerja yang terarah."
+      },
+      {
+        q: "17. Jika tim ingin merilis fitur dasar terlebih dahulu lalu menambah fitur lain bertahap, modelnya...",
+        options: [
+          "Agile iteratif",
+          "Waterfall kaku",
+          "Tanpa proses",
+          "Satu kali rilis"
+        ],
+        answer: 0,
+        explanation: "Pendekatan iteratif pada Agile mendukung rilis fitur bertahap."
+      },
+      {
+        q: "18. Menyusun diagram alur data dan desain database merupakan persiapan menuju tahap...",
+        options: [
+          "Implementation",
+          "Maintenance",
+          "Retirement",
+          "Archiving"
+        ],
+        answer: 0,
+        explanation: "Rancangan arsitektur dan database menjadi acuan saat implementasi/coding."
+      },
+      {
+        q: "19. Melatih pengguna baru memakai aplikasi yang baru dipasang termasuk dalam rangkaian...",
+        options: [
+          "Deployment",
+          "Coding",
+          "Debugging",
+          "Compiling"
+        ],
+        answer: 0,
+        explanation: "Saat deployment/penerapan, pengguna sering dibekali panduan atau pelatihan awal."
+      },
+      {
+        q: "20. Kesalahan logika atau tampilan pada program yang ditemukan saat pengujian disebut...",
+        options: [
+          "Bug",
+          "Backup",
+          "Domain",
+          "Protocol"
+        ],
+        answer: 0,
+        explanation: "Bug adalah kesalahan atau ketidaksesuaian perilaku pada perangkat lunak."
+      }
+    ];
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = quizData.map((item, idx) => `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <p class="font-bold text-slate-900 text-sm mb-3">${item.q}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${item.options.map((opt, oIdx) => `
+              <label class="flex items-center gap-2.5 text-xs sm:text-sm text-slate-700 cursor-pointer p-2.5 rounded-xl bg-white border border-slate-200/80 hover:border-indigo-300 transition">
+                <input type="radio" name="q${idx}" value="${oIdx}" class="accent-indigo-600 shrink-0">
+                <span>${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+          <p id="exp-${idx}" class="hidden mt-3 text-xs p-2.5 rounded-lg bg-indigo-50 text-indigo-800 font-medium"></p>
+        </div>
+      `).join('');
+    }
+
+    function checkQuiz() {
+      let score = 0;
+      quizData.forEach((item, idx) => {
+        const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+        const expEl = document.getElementById(`exp-${idx}`);
+        expEl.classList.remove('hidden');
+
+        if (selected && parseInt(selected.value) === item.answer) {
+          score++;
+          expEl.className = "mt-3 text-xs p-2.5 rounded-lg bg-emerald-50 text-emerald-800 font-medium";
+          expEl.textContent = `✓ Benar! ${item.explanation}`;
+        } else {
+          expEl.className = "mt-3 text-xs p-2.5 rounded-lg bg-rose-50 text-rose-800 font-medium";
+          expEl.textContent = `✗ Kurang tepat. Jawaban benar: ${item.options[item.answer]}. ${item.explanation}`;
+        }
+      });
+
+      const finalScore = Math.round((score / quizData.length) * 100);
+      document.getElementById('quiz-result').textContent = `Skor Kamu: ${finalScore} / 100 (${score} dari ${quizData.length} benar)`;
+    }
+
+    function resetQuiz() {
+      quizData.forEach((_, idx) => {
+        document.querySelectorAll(`input[name="q${idx}"]`).forEach(radio => {
+          radio.checked = false;
+        });
+        const expEl = document.getElementById(`exp-${idx}`);
+        expEl.classList.add('hidden');
+        expEl.textContent = '';
+      });
+      document.getElementById('quiz-result').textContent = '';
+    }
+
+    // Inisialisasi
+    renderPhaseUI(0);
+    renderSdlcTable();
+    pickModelScenario('exam');
+    renderQuiz();
+  </script>
+</body>
+</html>
