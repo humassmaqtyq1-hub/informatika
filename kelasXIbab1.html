@@ -63,7 +63,7 @@
         System Development Life Cycle (SDLC)
       </h1>
       <p class="text-indigo-100 text-sm sm:text-base max-w-3xl leading-relaxed">
-        Mempelajari siklus hidup pengembangan perangkat lunak secara sistematis mulai dari perencanaan hingga pemeliharaan, dilengkapi simulasi interaktif, analogi sehari-hari, studi kasus sekolah, perbandingan model, dan kuis evaluasi.
+        Mempelajari siklus hidup pengembangan perangkat lunak secara sistematis mulai dari perencanaan hingga pemeliharaan, dilengkapi simulasi interaktif, alasan pentingnya tiap tahap, dampak jika dilewati, analogi sehari-hari, studi kasus sekolah, perbandingan model, dan kuis evaluasi.
       </p>
     </div>
   </section>
@@ -93,8 +93,8 @@
       </p>
 
       <!-- Diagram SVG Siklus 7 Tahapan -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-slate-50 rounded-2xl border border-slate-200 p-5 mb-6">
-        <div class="lg:col-span-5 flex flex-col items-center justify-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start bg-slate-50 rounded-2xl border border-slate-200 p-5 mb-6">
+        <div class="lg:col-span-5 flex flex-col items-center justify-center lg:sticky lg:top-24">
           <svg viewBox="0 0 320 320" class="w-64 h-64 sm:w-72 sm:h-72">
             <circle cx="160" cy="160" r="105" fill="none" stroke="#cbd5e1" stroke-width="3" />
             <circle cx="160" cy="160" r="105" fill="none" stroke="#4f46e5" stroke-width="3.5" class="animate-dash" />
@@ -119,7 +119,20 @@
             <h3 id="detail-title" class="text-lg font-extrabold text-slate-900">1. Planning (Perencanaan)</h3>
             <p id="detail-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
 
+            <!-- Mengapa Harus Dilakukan & Dampak Jika Tidak Dilakukan -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div class="p-3 rounded-xl bg-emerald-50/80 border border-emerald-200/80">
+                <p class="text-[11px] font-extrabold text-emerald-900 mb-1">✓ Mengapa Harus Dilakukan</p>
+                <p id="detail-why" class="text-xs text-emerald-950/90 leading-relaxed"></p>
+              </div>
+              <div class="p-3 rounded-xl bg-rose-50/80 border border-rose-200/80">
+                <p class="text-[11px] font-extrabold text-rose-900 mb-1">⚠ Dampak Jika Tidak Dilakukan</p>
+                <p id="detail-impact" class="text-xs text-rose-950/90 leading-relaxed"></p>
+              </div>
+            </div>
+
+            <!-- Aktivitas & Analogi -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
                 <p class="text-[11px] font-extrabold text-slate-800 mb-1">Aktivitas & Keluaran (Deliverable)</p>
                 <p id="detail-output" class="text-xs text-slate-600 leading-relaxed"></p>
@@ -143,18 +156,19 @@
     <section class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
       <div class="mb-6">
         <p class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Bagian 2 • Catatan Terstruktur</p>
-        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Ringkasan Teknis 7 Tahap SDLC</h2>
-        <p class="text-sm text-slate-600 mt-1">Gunakan tabel berikut sebagai rujukan catatan lengkap di buku tulis atau portofolio proyek kelompok.</p>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Matriks Urgensi, Dampak & Keluaran 7 Tahap SDLC</h2>
+        <p class="text-sm text-slate-600 mt-1">Gunakan tabel berikut sebagai rujukan catatan lengkap mengenai alasan pentingnya setiap tahap dan risiko bila dilewati.</p>
       </div>
 
       <div class="overflow-x-auto rounded-2xl border border-slate-200">
         <table class="w-full text-left border-collapse text-xs sm:text-sm">
           <thead>
             <tr class="bg-slate-100 text-slate-800 font-bold">
-              <th class="p-3.5 border-b border-slate-200 w-12">No</th>
+              <th class="p-3.5 border-b border-slate-200 w-10">No</th>
               <th class="p-3.5 border-b border-slate-200">Tahapan</th>
-              <th class="p-3.5 border-b border-slate-200">Fokus Utama</th>
-              <th class="p-3.5 border-b border-slate-200">Contoh Dokumen / Hasil</th>
+              <th class="p-3.5 border-b border-slate-200">Mengapa Harus Dilakukan</th>
+              <th class="p-3.5 border-b border-slate-200">Dampak Jika Tidak Dilakukan</th>
+              <th class="p-3.5 border-b border-slate-200">Keluaran Utama</th>
             </tr>
           </thead>
           <tbody id="sdlc-table-body" class="divide-y divide-slate-200 text-slate-600"></tbody>
@@ -212,7 +226,7 @@
               <text y="-3" text-anchor="middle" fill="#312e81" font-size="8" font-weight="bold">Sprint 1</text>
               <text y="9" text-anchor="middle" fill="#4f46e5" font-size="7">Rilis Fitur A</text>
             </g>
-            <path d="M108 75 H132" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#arrow)"/>
+            <path d="M108 75 H132" stroke="#4f46e5" stroke-width="2.5"/>
             <g transform="translate(175, 75)">
               <circle r="36" fill="none" stroke="#a7f3d0" stroke-width="4"/>
               <circle r="36" fill="none" stroke="#059669" stroke-width="4" class="animate-dash"/>
@@ -251,9 +265,10 @@
         <span>📝</span> Ringkasan Poin Penting untuk Buku Catatan
       </h2>
       <ul class="space-y-2.5 text-xs sm:text-sm text-amber-950/90 list-disc pl-5 leading-relaxed">
-        <li><strong>SDLC</strong> membantu pengembangan perangkat lunak berjalan terukur, terdokumentasi, dan terhindar dari kesalahan sejak awal.</li>
+        <li><strong>SDLC</strong> memastikan pengembangan perangkat lunak berjalan terarah, terukur, terdokumentasi, dan meminimalkan risiko kegagalan proyek.</li>
         <li><strong>7 tahap utama</strong> mencakup: <em>Planning</em>, <em>Analysis</em>, <em>Design</em>, <em>Implementation (Coding)</em>, <em>Testing</em>, <em>Deployment</em>, dan <em>Maintenance</em>.</li>
-        <li><strong>Testing</strong> bertujuan menemukan dan memperbaiki <em>bug</em> sebelum sistem dipakai pengguna luas, sedangkan <strong>Maintenance</strong> menjaga sistem tetap berjalan, aman, dan relevan setelah rilis.</li>
+        <li>Melewati tahap awal seperti <strong>Planning & Analysis</strong> berisiko membuat aplikasi salah sasaran dan membengkakkan biaya/waktu pengerjaan.</li>
+        <li>Melewati <strong>Testing & Maintenance</strong> berisiko memunculkan <em>bug</em> fatal di tangan pengguna, kebocoran/kehilangan data, serta membuat sistem cepat usang.</li>
         <li><strong>Waterfall</strong> cocok untuk kebutuhan yang stabil dan terdefinisi jelas, sedangkan <strong>Agile</strong> unggul saat kebutuhan dinamis dan fitur dirilis bertahap.</li>
       </ul>
     </section>
@@ -264,7 +279,7 @@
         <h2 class="text-xl font-extrabold text-slate-900">Kuis Pemahaman SDLC (20 Soal)</h2>
         <span class="text-xs font-bold px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 w-fit">Kelas XI • Bab 1</span>
       </div>
-      <p class="text-xs sm:text-sm text-slate-500 mb-6">Jawab 20 pertanyaan berikut untuk menguji pemahamanmu tentang tahapan SDLC dan model pengembangan perangkat lunak:</p>
+      <p class="text-xs sm:text-sm text-slate-500 mb-6">Jawab 20 pertanyaan berikut untuk menguji pemahamanmu tentang tahapan SDLC, urgensi tiap tahap, dan model pengembangan:</p>
 
       <div id="quiz-container" class="space-y-5"></div>
 
@@ -295,6 +310,8 @@
         title: "1. Planning (Perencanaan)",
         role: "Peran Utama: Project Manager & Stakeholder",
         desc: "Menentukan tujuan pembuatan sistem, ruang lingkup proyek, estimasi waktu, anggaran, serta pembagian tugas tim sebelum pekerjaan teknis dimulai.",
+        why: "Menetapkan tujuan sistem, batas ruang lingkup, estimasi waktu, kebutuhan sumber daya, dan pembagian peran sejak awal agar tim memiliki arah kerja yang jelas dan terukur.",
+        impact: "Proyek mudah melenceng dari tujuan awal, jadwal molor tanpa kendali, anggaran membengkak, dan anggota tim saling tumpang tindih atau bingung dengan tugas masing-masing.",
         output: "Proposal proyek, jadwal kerja (timeline), rincian sumber daya, dan analisis kelayakan awal.",
         analogy: "Menyusun rencana anggaran, jadwal, dan daftar kebutuhan sebelum mengadakan acara pentas seni sekolah.",
         caseStudy: "Menentukan jadwal pembuatan aplikasi kantin digital (4 minggu), pembagian peran tim, dan target fitur utama."
@@ -305,6 +322,8 @@
         title: "2. Analysis (Analisis Kebutuhan)",
         role: "Peran Utama: System Analyst",
         desc: "Menggali masalah yang sedang terjadi pada sistem lama serta merinci kebutuhan fungsional dan non-fungsional dari calon pengguna.",
+        why: "Memastikan pengembang memahami masalah sebenarnya di lapangan serta kebutuhan fungsional dan non-fungsional pengguna sebelum merancang solusi teknis.",
+        impact: "Aplikasi yang dibangun bisa salah sasaran—fiturnya banyak tetapi tidak menyelesaikan masalah utama pengguna, atau melewatkan aturan bisnis penting sehingga harus dirombak besar.",
         output: "Dokumen Spesifikasi Kebutuhan (SRS), alur proses bisnis, dan daftar fitur prioritas.",
         analogy: "Mewawancarai siswa dan panitia untuk mengetahui kendala antrean serta jumlah porsi makanan yang dibutuhkan.",
         caseStudy: "Mencatat kebutuhan kasir kantin (input pesanan cepat) dan siswa (cek saldo serta status pesanan)."
@@ -315,6 +334,8 @@
         title: "3. Design (Perancangan Sistem)",
         role: "Peran Utama: UI/UX Designer & System Architect",
         desc: "Menerjemahkan kebutuhan menjadi cetak biru teknis meliputi antarmuka pengguna (UI), alur navigasi, arsitektur sistem, dan struktur basis data.",
+        why: "Menyusun cetak biru (blueprint) antarmuka pengguna, alur proses, arsitektur sistem, dan struktur basis data agar pembangunan berjalan rapi, konsisten, dan mudah dikembangkan.",
+        impact: "Penulisan kode cenderung serampangan (trial and error), desain tabel database berantakan atau berulang, tampilan tidak konsisten, dan pengembangan fitur lanjutan menjadi sulit.",
         output: "Wireframe/mockup antarmuka, skema tabel database, dan diagram alur sistem.",
         analogy: "Menggambar denah ruangan, tata letak meja, dan alur sirkulasi sebelum tukang mulai membangun.",
         caseStudy: "Merancang tampilan layar pemesanan, desain struk digital, serta tabel pengguna, menu, dan transaksi."
@@ -325,6 +346,8 @@
         title: "4. Implementation / Coding (Implementasi)",
         role: "Peran Utama: Programmer / Software Developer",
         desc: "Menulis kode program, membangun antarmuka, menghubungkan ke basis data, dan menyusun modul-modul sesuai rancangan yang telah dibuat.",
+        why: "Menerjemahkan rancangan menjadi kode program, logika bisnis, dan koneksi basis data yang nyata sehingga sistem dapat dijalankan secara fungsional.",
+        impact: "Sistem hanya berhenti pada konsep atau gambar rancangan saja di atas kertas dan tidak pernah menjadi produk perangkat lunak yang dapat digunakan.",
         output: "Kode sumber (source code), basis data aktif, dan prototipe aplikasi yang dapat dijalankan.",
         analogy: "Melaksanakan pembangunan fisik sesuai denah dan bahan material yang telah disiapkan.",
         caseStudy: "Menulis kode halaman katalog menu, logika keranjang belanja, dan penyimpanan data transaksi ke database."
@@ -335,6 +358,8 @@
         title: "5. Testing (Pengujian Sistem)",
         role: "Peran Utama: QA Engineer & Tester",
         desc: "Menguji seluruh fungsi, skenario input valid maupun tidak valid, serta performa aplikasi untuk menemukan dan memperbaiki bug sebelum dirilis.",
+        why: "Mendeteksi bug, kesalahan logika, validasi input yang keliru, serta masalah performa atau kompatibilitas sebelum sistem dipakai oleh pengguna sebenarnya.",
+        impact: "Bug fatal muncul saat sistem sudah dipakai banyak orang—misalnya data gagal tersimpan, perhitungan salah, halaman error, atau celah keamanan yang merusak kepercayaan pengguna.",
         output: "Laporan hasil pengujian (test case), daftar bug yang diperbaiki, dan aplikasi siap rilis.",
         analogy: "Melakukan gladi bersih dan mengecek perlengkapan acara agar tidak ada kendala saat hari pelaksanaan.",
         caseStudy: "Menguji input saldo minus, pesanan kosong, dan transaksi bersamaan oleh beberapa siswa."
@@ -345,6 +370,8 @@
         title: "6. Deployment (Penerapan / Rilis)",
         role: "Peran Utama: DevOps & Tim Implementasi",
         desc: "Memasang dan meluncurkan aplikasi ke lingkungan produksi agar dapat diakses pengguna sebenarnya, disertai pelatihan dan dokumentasi penggunaan.",
+        why: "Menyiapkan lingkungan produksi secara terkontrol, memindahkan aplikasi serta data dengan aman, dan membekali pengguna panduan awal agar transisi berjalan mulus.",
+        impact: "Aplikasi gagal diakses di server tujuan, konfigurasi produksi tertukar dengan lingkungan uji coba, atau pengguna kebingungan memakai fitur baru sehingga sistem tidak terpakai.",
         output: "Aplikasi aktif di server/domain produksi, panduan pengguna, dan sesi sosialisasi.",
         analogy: "Membuka pintu acara secara resmi dan mengarahkan peserta masuk sesuai alur yang sudah disiapkan.",
         caseStudy: "Mengunggah aplikasi kantin ke server sekolah dan melatih petugas kantin cara memproses pesanan."
@@ -355,6 +382,8 @@
         title: "7. Maintenance (Pemeliharaan)",
         role: "Peran Utama: Support Engineer & Developer",
         desc: "Memantau kinerja sistem setelah digunakan, memperbaiki kendala yang baru muncul di lapangan, memperbarui keamanan, dan menambah fitur lanjutan.",
+        why: "Menjaga keandalan sistem setelah rilis melalui perbaikan bug lanjutan, pembaruan keamanan, pencadangan (backup) data rutin, serta penyesuaian kebutuhan baru.",
+        impact: "Sistem mengalami penurunan performa, rentan gangguan keamanan atau error akibat pembaruan lingkungan, data berisiko hilang tanpa backup, dan aplikasi menjadi cepat usang.",
         output: "Patch perbaikan bug, pembaruan versi (update), dan pencadangan (backup) data berkala.",
         analogy: "Melakukan evaluasi pasca-acara, merapikan peralatan, dan mencatat perbaikan untuk kegiatan berikutnya.",
         caseStudy: "Menambah fitur rekap laporan mingguan, mempercepat waktu muat halaman, dan rutin mencadangkan data."
@@ -385,12 +414,14 @@
       document.getElementById('detail-role').textContent = p.role;
       document.getElementById('detail-title').textContent = p.title;
       document.getElementById('detail-desc').textContent = p.desc;
+      document.getElementById('detail-why').textContent = p.why;
+      document.getElementById('detail-impact').textContent = p.impact;
       document.getElementById('detail-output').textContent = p.output;
       document.getElementById('detail-analogy').textContent = p.analogy;
       document.getElementById('detail-case').textContent = p.caseStudy;
       document.getElementById('svg-center-step').textContent = `Tahap ${p.num} / 7`;
 
-      // Render SVG nodes around circle (r = 105, center = 160,160)
+      // Render SVG nodes around circle
       const nodesGroup = document.getElementById('svg-nodes');
       nodesGroup.innerHTML = sdlcPhases.map((item, idx) => {
         const angle = (-90 + idx * (360 / 7)) * (Math.PI / 180);
@@ -425,7 +456,7 @@
         autoPlayTimer = setInterval(() => {
           const next = (activePhaseIndex + 1) % sdlcPhases.length;
           renderPhaseUI(next);
-        }, 1800);
+        }, 2200);
       }
     }
 
@@ -445,10 +476,11 @@
     function renderSdlcTable() {
       const tbody = document.getElementById('sdlc-table-body');
       tbody.innerHTML = sdlcPhases.map(p => `
-        <tr>
+        <tr class="align-top">
           <td class="p-3.5 font-extrabold text-indigo-600">${p.num}</td>
           <td class="p-3.5 font-bold text-slate-900">${p.name}</td>
-          <td class="p-3.5">${p.desc}</td>
+          <td class="p-3.5 text-slate-700">${p.why}</td>
+          <td class="p-3.5 text-rose-800 bg-rose-50/30">${p.impact}</td>
           <td class="p-3.5 font-medium text-slate-700">${p.output}</td>
         </tr>
       `).join('');
@@ -484,26 +516,26 @@
         explanation: "SDLC adalah singkatan dari System Development Life Cycle (Siklus Hidup Pengembangan Sistem)."
       },
       {
-        q: "2. Tahap SDLC yang berfokus menyusun jadwal, anggaran, dan ruang lingkup proyek adalah...",
+        q: "2. Dampak utama jika tahap Planning tidak dilakukan sebelum membangun sistem adalah...",
         options: [
-          "Planning",
-          "Testing",
-          "Deployment",
-          "Maintenance"
+          "Arah proyek mudah melenceng",
+          "Kode otomatis bebas dari bug",
+          "Database tidak perlu dibuat",
+          "Server langsung siap dipakai"
         ],
         answer: 0,
-        explanation: "Planning menetapkan tujuan, ruang lingkup, estimasi waktu, dan sumber daya proyek."
+        explanation: "Tanpa Planning, tujuan, jadwal, anggaran, dan pembagian peran tidak terukur sehingga proyek mudah melenceng."
       },
       {
-        q: "3. Kegiatan menggali masalah pengguna dan merinci kebutuhan sistem dilakukan pada tahap...",
+        q: "3. Apa risiko terbesar apabila pengembang langsung menulis kode tanpa melakukan tahap Analysis?",
         options: [
-          "Maintenance",
-          "Analysis",
-          "Coding",
-          "Release"
+          "Aplikasi tidak sesuai kebutuhan",
+          "Ukuran layar menjadi terlalu kecil",
+          "Warna tombol berubah otomatis",
+          "Kabel jaringan cepat memanas"
         ],
-        answer: 1,
-        explanation: "Analysis mengidentifikasi masalah serta kebutuhan pengguna sebelum sistem dirancang."
+        answer: 0,
+        explanation: "Tanpa Analysis, masalah pengguna tidak tergali sehingga fitur aplikasi berisiko salah sasaran."
       },
       {
         q: "4. Pembuatan mockup antarmuka dan struktur tabel basis data termasuk pada tahap...",
@@ -517,37 +549,37 @@
         explanation: "Design menyusun rancangan teknis seperti UI/UX, alur sistem, dan skema basis data."
       },
       {
-        q: "5. Penulisan kode program dan pembangunan fitur aplikasi sesuai rancangan terjadi pada tahap...",
+        q: "5. Dampak jika tim melewatkan tahap Design sebelum masuk ke penulisan kode adalah...",
         options: [
-          "Analysis",
-          "Implementation",
-          "Planning",
-          "Maintenance"
+          "Struktur kode dan data berantakan",
+          "Pengguna langsung mahir memakai",
+          "Kebutuhan klien berhenti berubah",
+          "Biaya server turun drastis"
         ],
-        answer: 1,
-        explanation: "Implementation (coding) mewujudkan rancangan menjadi kode program dan aplikasi yang berjalan."
+        answer: 0,
+        explanation: "Tanpa cetak biru Design, struktur database dan kode program mudah tumpang tindih serta sulit dikembangkan."
       },
       {
         q: "6. Tujuan utama pelaksanaan tahap Testing sebelum aplikasi digunakan luas adalah...",
         options: [
-          "Menghapus dokumentasi",
+          "Menghapus dokumentasi proyek",
           "Menemukan dan memperbaiki bug",
-          "Menghentikan pembaruan",
-          "Menambah ukuran file"
+          "Menghentikan pembaruan sistem",
+          "Menambah ukuran berkas kode"
         ],
         answer: 1,
         explanation: "Testing memastikan fungsi berjalan sesuai harapan serta mendeteksi bug sejak dini."
       },
       {
-        q: "7. Proses meluncurkan aplikasi ke lingkungan produksi agar dapat dipakai pengguna disebut...",
+        q: "7. Apa akibat langsung jika aplikasi langsung dirilis ke pengguna tanpa melewati tahap Testing?",
         options: [
-          "Deployment",
-          "Analysis",
-          "Brainstorming",
-          "Wireframing"
+          "Bug fatal muncul saat dipakai",
+          "Desain antarmuka makin rapi",
+          "Kecepatan internet meningkat",
+          "Jadwal pemeliharaan selesai"
         ],
         answer: 0,
-        explanation: "Deployment menempatkan aplikasi agar siap digunakan di lingkungan produksi."
+        explanation: "Tanpa Testing, kesalahan logika, perhitungan keliru, dan celah keamanan baru ketahuan saat dipakai pengguna."
       },
       {
         q: "8. Perbaikan bug lanjutan dan pembaruan fitur setelah aplikasi rilis termasuk tahap...",
@@ -565,7 +597,7 @@
         options: [
           "Berjalan linier berurutan",
           "Tanpa tahap perancangan",
-          "Selalu rilis harian",
+          "Selalu rilis setiap hari",
           "Tanpa pengujian sistem"
         ],
         answer: 0,
@@ -575,9 +607,9 @@
         q: "10. Keunggulan utama model Agile dibanding Waterfall saat kebutuhan berubah adalah...",
         options: [
           "Lebih adaptif per iterasi",
-          "Tidak butuh komunikasi",
-          "Menghapus tahap uji",
-          "Mengabaikan pengguna"
+          "Tidak butuh komunikasi tim",
+          "Menghapus tahap pengujian",
+          "Mengabaikan masukan klien"
         ],
         answer: 0,
         explanation: "Agile bekerja dalam siklus pendek sehingga mudah menyesuaikan perubahan dan umpan balik."
@@ -616,34 +648,34 @@
         explanation: "Pengujian skenario batas dan input tidak valid dilakukan pada tahap testing."
       },
       {
-        q: "14. Peran yang bertugas merancang tata letak layar dan alur interaksi pengguna adalah...",
+        q: "14. Mengapa tahap Deployment memerlukan persiapan server dan panduan bagi pengguna?",
         options: [
-          "UI/UX Designer",
-          "Database Admin",
-          "Network Cable",
-          "Hardware Tech"
+          "Agar transisi rilis berjalan mulus",
+          "Agar kode tidak perlu di-backup",
+          "Agar analisis kebutuhan diulang",
+          "Agar aplikasi berjalan offline"
         ],
         answer: 0,
-        explanation: "UI/UX Designer merancang antarmuka dan pengalaman interaksi pengguna."
+        explanation: "Deployment yang terencana memastikan aplikasi berjalan stabil di produksi dan dipahami pengguna."
       },
       {
-        q: "15. Pencadangan data (backup) berkala dan pemantauan server setelah sistem berjalan termasuk...",
+        q: "15. Dampak jangka panjang jika tahap Maintenance diabaikan setelah sistem beroperasi adalah...",
         options: [
-          "Maintenance",
-          "Planning",
-          "Analysis",
-          "Wireframe"
+          "Sistem rentan error dan usang",
+          "Kapasitas server bertambah luas",
+          "Bug lama hilang dengan sendiri",
+          "Keamanan data makin kebal"
         ],
         answer: 0,
-        explanation: "Pemeliharaan mencakup backup data, pemantauan performa, dan perbaikan berkelanjutan."
+        explanation: "Tanpa Maintenance, performa menurun, celah keamanan tidak ditambal, dan fitur tertinggal dari kebutuhan."
       },
       {
         q: "16. Mengapa perencanaan (planning) penting sebelum mulai menulis kode program?",
         options: [
           "Arah dan jadwal lebih jelas",
-          "Kode tidak perlu diuji",
-          "Desain bisa diabaikan",
-          "Bug tidak mungkin ada"
+          "Kode tidak perlu diuji lagi",
+          "Desain bisa diabaikan total",
+          "Bug tidak mungkin muncul"
         ],
         answer: 0,
         explanation: "Perencanaan membantu menetapkan tujuan, jadwal, dan pembagian kerja yang terarah."
